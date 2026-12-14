@@ -512,7 +512,29 @@
   .bxn li.vz::before{content:""}
   .tbl td.barc{width:34%;padding-left:min(1.6cqw,2.8cqh)}
   .tbl td.barc i{display:block;height:min(.9cqw,1.6cqh);background:var(--c-ink);opacity:.8}
-  @media (max-width:720px){.bx{grid-template-columns:repeat(2,1fr)}}
+  .bxrow{display:grid;grid-template-columns:4fr 1fr;gap:min(1cqw,1.8cqh)}
+  .bx.bx1{grid-template-columns:1fr}
+  .bxrow>div{display:flex;flex-direction:column}
+  .bx.bx1{flex:1}
+  .bx.bx1>div{height:100%}
+  /* salvador: barras verticais e horizontais */
+  .vbars{flex:1;min-height:0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:min(1cqw,1.8cqh);align-items:end;border-bottom:1.5px solid var(--c-ink);padding-bottom:min(.4cqw,.7cqh)}
+  .vb{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+  .vb i{display:block;width:100%;min-height:2px}
+  .vb .vbv{font-family:var(--display);font-weight:700;font-size:min(1.15cqw,2cqh);margin-bottom:.3em;color:var(--c-ink)}
+  .vb b{font-family:var(--display);font-weight:700;font-size:min(1.2cqw,2.1cqh);margin-top:.5em;color:var(--c-ink)}
+  .vb small{font-size:min(1cqw,1.8cqh);color:var(--c-body)}
+  .hbars{display:flex;flex-direction:column;justify-content:space-between}
+  .hb{display:grid;grid-template-columns:30% 1fr;gap:min(1cqw,1.8cqh);align-items:center}
+  .hb .hbn{text-align:right;font-size:min(1.05cqw,1.85cqh);color:var(--c-ink)}
+  .hb .hbt{display:flex;align-items:center;gap:.6em}
+  .hb .hbt i{display:block;height:min(1.5cqw,2.6cqh);flex:none}
+  .hb .hbt em{font-style:normal;font-size:min(1cqw,1.8cqh);color:var(--c-body);white-space:nowrap}
+  .hb .hbt em b{font-family:var(--display);color:var(--c-ink)}
+  .lg i{display:inline-block;width:1em;height:1em;margin-right:.6em;vertical-align:-.12em}
+  .imgslide{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+  .imgslide img{max-width:100%;max-height:100%;display:block}
+  @media (max-width:720px){.bxrow{grid-template-columns:1fr}.bx{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -555,9 +577,10 @@
           <button data-go="2"><div class="crule"></div><span class="n">02</span><h4 class="h4">Reforma tributária</h4></button>
           <button data-go="3"><div class="crule"></div><span class="n">03</span><h4 class="h4">Inflação 2027</h4></button>
           <button data-go="4"><div class="crule"></div><span class="n">04</span><h4 class="h4">Lançamentos</h4></button>
-          <button data-go="5"><div class="crule"></div><span class="n">05</span><h4 class="h4">Performance</h4></button>
-          <button data-go="6"><div class="crule"></div><span class="n">06</span><h4 class="h4">Negociações</h4></button>
-          <button data-go="7"><div class="crule"></div><span class="n">07</span><h4 class="h4">Resumo</h4></button>
+          
+          <button data-go="5"><div class="crule"></div><span class="n">05</span><h4 class="h4">Negociações</h4></button>
+          <button data-go="6"><div class="crule"></div><span class="n">06</span><h4 class="h4">Resumo</h4></button>
+          <button data-go="7"><div class="crule"></div><span class="n">07</span><h4 class="h4">Salvador</h4></button>
         </div>
       </div>
     </div>
@@ -579,7 +602,7 @@
     <div class="card light" data-foot="origens de receita · contratos">
       <div class="ct">
         <p class="kick" data-anim style="--d:0">Origens de receita · contratos vigentes em 2026</p>
-        <h2 class="ttl" data-anim style="--d:1">Doze origens de receita.</h2>
+        <h2 class="ttl" data-anim style="--d:1">Treze origens de receita.</h2>
         <div class="grow" style="display:flex;flex-direction:column;justify-content:center;gap:min(2cqw,3.5cqh);min-height:0">
           <div data-anim style="--d:2">
             <p class="sp bxl">fees mensais</p>
@@ -590,17 +613,25 @@
               <div><span class="n">04</span><b>MDNE<br>Vendas</b></div>
               <div><span class="n" style="display:flex;justify-content:space-between;align-items:center">05<span class="tag" style="color:var(--c-mute);font-size:min(.85cqw,1.5cqh)">sem remuneração</span></span><b>MDNE<br>Digital</b></div>
               <div><span class="n">06</span><b>Moura Dubeux<br>Digital</b></div>
-              <div><span class="n">07</span><b>Mood<br>Digital</b></div>
-              <div><span class="n">08</span><b>Ún1ca<br>Digital</b></div>
+              <div><span class="n">07</span><b>Mood<br>Digital / Institucional</b></div>
+              <div><span class="n">08</span><b>Ún1ca<br>Digital / Institucional</b></div>
             </div>
           </div>
-          <div data-anim style="--d:3">
+          <div data-anim style="--d:3" class="bxrow">
+            <div>
             <p class="sp bxl">lançamentos</p>
             <div class="bx lanc">
               <div><span class="n">09</span><b>Moura Dubeux<br>Condomínio fechado</b></div>
               <div><span class="n">10</span><b>Moura Dubeux<br>Incorporação</b></div>
               <div><span class="n">11</span><b>Mood</b></div>
               <div><span class="n">12</span><b>Ún1ca</b></div>
+            </div>
+            </div>
+            <div>
+            <p class="sp bxl">performance</p>
+            <div class="bx lanc bx1">
+              <div><span class="n">13</span><b>Performance<br>Variável digital</b></div>
+            </div>
             </div>
           </div>
         </div>
@@ -623,17 +654,25 @@
               <div><span class="n" style="display:flex;justify-content:space-between;align-items:center">04</span><b>MDNE<br>Vendas</b><span class="tp">fee mensal</span><span class="vl">R$ 11.466,00</span></div>
               <div><span class="n" style="display:flex;justify-content:space-between;align-items:center">05<span class="tag" style="color:var(--c-mute);font-size:min(.85cqw,1.5cqh)">sem remuneração</span></span><b>MDNE<br>Digital</b><span class="tp">fee mensal</span><span class="vl">R$ 0,00</span></div>
               <div><span class="n" style="display:flex;justify-content:space-between;align-items:center">06</span><b>Moura Dubeux<br>Digital</b><span class="tp">fee mensal</span><span class="vl">R$ 45.864,00</span></div>
-              <div><span class="n" style="display:flex;justify-content:space-between;align-items:center">07</span><b>Mood<br>Digital</b><span class="tp">fee mensal</span><span class="vl">R$ 21.840,00</span></div>
-              <div><span class="n" style="display:flex;justify-content:space-between;align-items:center">08</span><b>Ún1ca<br>Digital</b><span class="tp">fee mensal</span><span class="vl">R$ 10.000,00</span></div>
+              <div><span class="n" style="display:flex;justify-content:space-between;align-items:center">07</span><b>Mood<br>Digital / Institucional</b><span class="tp">fee mensal</span><span class="vl">R$ 21.840,00</span></div>
+              <div><span class="n" style="display:flex;justify-content:space-between;align-items:center">08</span><b>Ún1ca<br>Digital / Institucional</b><span class="tp">fee mensal</span><span class="vl">R$ 10.000,00</span></div>
             </div>
           </div>
-          <div data-anim style="--d:3">
+          <div data-anim style="--d:3" class="bxrow">
+            <div>
             <p class="sp bxl">lançamentos</p>
             <div class="bx bxv lanc">
               <div><span class="n" style="display:flex;justify-content:space-between;align-items:center">09</span><b>Moura Dubeux<br>Condomínio fechado</b><span class="tp">valor fixo por lançamento</span><span class="vl">R$ 50.000,00</span></div>
               <div><span class="n" style="display:flex;justify-content:space-between;align-items:center">10</span><b>Moura Dubeux<br>Incorporação</b><span class="tp">% do VGV do lançamento</span><span class="vl">0,20%</span></div>
               <div><span class="n" style="display:flex;justify-content:space-between;align-items:center">11</span><b>Mood</b><span class="tp">% do VGV do lançamento</span><span class="vl">0,12%</span></div>
               <div><span class="n" style="display:flex;justify-content:space-between;align-items:center">12</span><b>Ún1ca</b><span class="tp">% do VGV do lançamento</span><span class="vl">0,08%</span></div>
+            </div>
+            </div>
+            <div>
+            <p class="sp bxl">performance</p>
+            <div class="bx bxv lanc bx1">
+              <div><span class="n" style="display:flex;justify-content:space-between;align-items:center">13</span><b>Performance<br>Variável digital</b><span class="tp">% do VGV vendido pelo digital</span><span class="vl">0,20%</span></div>
+            </div>
             </div>
           </div>
         </div>
@@ -660,9 +699,11 @@
               <tr><td class="k">MDNE · Vendas</td><td class="v">11.466,00</td><td class="v m">−74,53</td><td class="v m">−343,98</td><td class="v m">−573,30</td><td class="v m">−917,28</td><td class="v m">−330,22</td><td class="v">9.226,69</td></tr>
               <tr><td class="k">MDNE · Digital <span class="tag" style="color:var(--c-mute)">sem remuneração</span></td><td class="v">0,00</td><td class="v m">—</td><td class="v m">—</td><td class="v m">—</td><td class="v m">—</td><td class="v m">—</td><td class="v">0,00</td></tr>
               <tr><td class="k">Moura Dubeux · Digital</td><td class="v">45.864,00</td><td class="v m">−298,12</td><td class="v m">−1.375,92</td><td class="v m">−2.293,20</td><td class="v m">−3.669,12</td><td class="v m">−1.320,88</td><td class="v">36.906,76</td></tr>
-              <tr><td class="k">Mood · Digital</td><td class="v">21.840,00</td><td class="v m">−141,96</td><td class="v m">−655,20</td><td class="v m">−1.092,00</td><td class="v m">−1.747,20</td><td class="v m">−628,99</td><td class="v">17.574,65</td></tr>
-              <tr><td class="k">Ún1ca · Digital</td><td class="v">10.000,00</td><td class="v m">−65,00</td><td class="v m">−300,00</td><td class="v m">−500,00</td><td class="v m">−800,00</td><td class="v m">−288,00</td><td class="v">8.047,00</td></tr>
+              <tr><td class="k">Mood · Digital / Institucional</td><td class="v">21.840,00</td><td class="v m">−141,96</td><td class="v m">−655,20</td><td class="v m">−1.092,00</td><td class="v m">−1.747,20</td><td class="v m">−628,99</td><td class="v">17.574,65</td></tr>
+              <tr><td class="k">Ún1ca · Digital / Institucional</td><td class="v">10.000,00</td><td class="v m">−65,00</td><td class="v m">−300,00</td><td class="v m">−500,00</td><td class="v m">−800,00</td><td class="v m">−288,00</td><td class="v">8.047,00</td></tr>
               <tr class="tot"><td class="k">Total mensal</td><td class="v">215.837,80</td><td class="v">−1.402,95</td><td class="v">−6.475,13</td><td class="v">−10.791,89</td><td class="v">−17.267,02</td><td class="v">−6.216,12</td><td class="v">R$ 173.684,69</td></tr>
+                          <tr class="grp"><td colspan="8" style="padding-top:min(2cqw,3.5cqh)">remuneração fixa por lançamento</td></tr>
+              <tr><td class="k">Moura Dubeux · condomínio fechado</td><td class="v">50.000,00</td><td class="v m">−325,00</td><td class="v m">−1.500,00</td><td class="v m">−2.500,00</td><td class="v m">−4.000,00</td><td class="v m">−1.440,00</td><td class="v">40.235,00</td></tr>
             </table>
           </div>
         </div>
@@ -672,6 +713,54 @@
   </section>
 
   <!-- ================= 02 REFORMA TRIBUTÁRIA ================= -->
+  <section class="slide" data-sec="1">
+    <div class="card light" data-foot="origens de receita · peças institucional">
+      <div class="ct">
+        <p class="kick" data-anim style="--d:0">Origens de receita · MDNE Institucional · volume de peças e fee</p>
+        <h2 class="ttl" data-anim style="--d:1">Volume de peças do Institucional</h2>
+        <div class="cols c2 grow kpis fitup" data-max="1.2" style="margin-top:min(2cqw,3.5cqh);align-content:center">
+          <div data-anim style="--d:2"><div class="crule"></div><span class="sp">2025 · ano completo</span><span class="big" style="font-size:min(6cqw,10.5cqh)">9.881</span><p class="body" style="font-size:min(1.5cqw,2.7cqh)">~823 peças por mês</p>
+            <div class="lvl" style="margin-top:min(1.4cqw,2.5cqh)"><div class="rt"><b>Fee Institucional</b><span>R$ 74.070,00 por mês</span></div><div class="rt"><b>Valor por peça</b><span style="font-family:var(--heavy);font-size:min(2.6cqw,4.6cqh);color:var(--c-ink)">R$ 89,95</span></div></div></div>
+          <div class="divx" data-anim style="--d:3"><div class="crule"></div><span class="sp">2026 · janeiro a 23 de novembro</span><span class="big" style="font-size:min(6cqw,10.5cqh)">9.414</span><p class="body" style="font-size:min(1.5cqw,2.7cqh)">~874 peças por mês</p>
+            <div class="lvl" style="margin-top:min(1.4cqw,2.5cqh)"><div class="rt"><b>Fee Institucional</b><span>R$ 77.968,80 por mês</span></div><div class="rt"><b>Valor por peça</b><span style="font-family:var(--heavy);font-size:min(2.6cqw,4.6cqh);color:var(--c-ink)">R$ 89,17</span></div></div></div>
+        </div>
+        <p class="close" data-anim style="--d:4">A média de peças subiu <b>~6%</b> e o fee, ~5%: o valor por peça ficou em <b>R$&nbsp;89,17</b>, contra R$&nbsp;89,95 em 2025.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-sec="1">
+    <div class="card dark" data-foot="origens de receita · peças produto">
+      <div class="ct">
+        <p class="kick" data-anim style="--d:0">Origens de receita · produto · volume de peças e receita de incorporação</p>
+        <h2 class="ttl" data-anim style="--d:1">Volume de peças de produto</h2>
+        <div class="cols c2 grow kpis fitup" data-max="1.2" style="margin-top:min(2cqw,3.5cqh);align-content:center">
+          <div data-anim style="--d:2"><div class="crule"></div><span class="sp">2025 · ano completo</span><span class="big" style="font-size:min(6cqw,10.5cqh)">26.288</span><p class="body" style="font-size:min(1.5cqw,2.7cqh)">~2.191 peças por mês</p>
+            <div class="lvl" style="margin-top:min(1.4cqw,2.5cqh)"><div class="rt"><b>Receita de incorporação</b><span>R$ 1,34 mi · média de R$ 111,7 mil por mês</span></div><div class="rt"><b>Valor por peça</b><span style="font-family:var(--heavy);font-size:min(2.6cqw,4.6cqh);color:var(--c-ink)">R$ 50,97</span></div></div></div>
+          <div class="divx" data-anim style="--d:3"><div class="crule"></div><span class="sp">2026 · peças até 23/11 · receita até set</span><span class="big" style="font-size:min(6cqw,10.5cqh)">29.660</span><p class="body" style="font-size:min(1.5cqw,2.7cqh)">~2.755 peças por mês</p>
+            <div class="lvl" style="margin-top:min(1.4cqw,2.5cqh)"><div class="rt"><b>Receita de incorporação</b><span>R$ 1,07 mi · média de R$ 118,8 mil por mês</span></div><div class="rt"><b>Valor por peça</b><span style="font-family:var(--heavy);font-size:min(2.6cqw,4.6cqh);color:var(--c-ink)">R$ 43,11</span></div></div></div>
+        </div>
+        <p class="close" data-anim style="--d:4">A média de peças subiu <b>~26%</b> e a receita por mês, ~6%: o valor por peça caiu de <b>R$&nbsp;50,97</b> para <b>R$&nbsp;43,11</b> (−15%).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-sec="1">
+    <div class="card light" data-foot="origens de receita · peças conteúdo">
+      <div class="ct">
+        <p class="kick" data-anim style="--d:0">Origens de receita · conteúdo digital · volume de peças e fees digitais</p>
+        <h2 class="ttl" data-anim style="--d:1">Volume de peças de conteúdo digital</h2>
+        <div class="cols c2 grow kpis fitup" data-max="1.2" style="margin-top:min(2cqw,3.5cqh);align-content:center">
+          <div data-anim style="--d:2"><div class="crule"></div><span class="sp">2025 · ano completo</span><span class="big" style="font-size:min(6cqw,10.5cqh)">4.691</span><p class="body" style="font-size:min(1.5cqw,2.7cqh)">~391 peças por mês</p>
+            <div class="lvl" style="margin-top:min(1.4cqw,2.5cqh)"><div class="rt"><b>Fees digitais</b><span>R$ 64.319,00 por mês · Moura Dubeux e Mood; Ún1ca sem fee</span></div><div class="rt"><b>Valor por peça</b><span style="font-family:var(--heavy);font-size:min(2.6cqw,4.6cqh);color:var(--c-ink)">R$ 164,53</span></div></div></div>
+          <div class="divx" data-anim style="--d:3"><div class="crule"></div><span class="sp">2026 · janeiro a 23 de novembro</span><span class="big" style="font-size:min(6cqw,10.5cqh)">5.941</span><p class="body" style="font-size:min(1.5cqw,2.7cqh)">~552 peças por mês</p>
+            <div class="lvl" style="margin-top:min(1.4cqw,2.5cqh)"><div class="rt"><b>Fees digitais</b><span>R$ 77.704,00 por mês · Moura Dubeux, Mood e Ún1ca</span></div><div class="rt"><b>Valor por peça</b><span style="font-family:var(--heavy);font-size:min(2.6cqw,4.6cqh);color:var(--c-ink)">R$ 140,82</span></div></div></div>
+        </div>
+        <p class="close" data-anim style="--d:4">A média de peças subiu <b>~41%</b> e a remuneração, ~21%: o valor por peça caiu de <b>R$&nbsp;164,53</b> para <b>R$&nbsp;140,82</b> (−14%). Em 2025 a Ún1ca não tinha fee estabelecido.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="slide" data-sec="2">
     <div class="card dark" data-foot="02 · reforma tributária">
       <div class="ct" style="justify-content:flex-end;padding-bottom:min(2cqw,3.5cqh)">
@@ -696,12 +785,12 @@
               <tr><td class="k">PIS</td><td class="v m">0,65%</td><td class="v m">extinto</td><td class="v m">−0,65 p.p.</td></tr>
               <tr><td class="k">Cofins</td><td class="v m">3,00%</td><td class="v m">extinto</td><td class="v m">−3,00 p.p.</td></tr>
               <tr class="grp"><td colspan="4">novo</td></tr>
-              <tr><td class="k">CBS</td><td class="v m">—</td><td class="v m">11,3468%</td><td class="v m">+11,3468 p.p.</td></tr>
+              <tr><td class="k">CBS</td><td class="v m">—</td><td class="v m">10,5%</td><td class="v m">+10,50 p.p.</td></tr>
               <tr class="grp"><td colspan="4">mantidos</td></tr>
               <tr><td class="k">ISS</td><td class="v m">5,00%</td><td class="v m">5,00%</td><td class="v m">—</td></tr>
               <tr><td class="k">IRPJ</td><td class="v m">8,00%</td><td class="v m">8,00%</td><td class="v m">—</td></tr>
               <tr><td class="k">CSLL</td><td class="v m">2,88%</td><td class="v m">2,88%</td><td class="v m">—</td></tr>
-              <tr class="tot"><td class="k">Carga sobre o faturamento</td><td class="v">19,53%</td><td class="v">27,2268%</td><td class="v">+7,6968 p.p.</td></tr>
+              <tr class="tot"><td class="k">Carga sobre o faturamento</td><td class="v">19,53%</td><td class="v">26,38%</td><td class="v">+6,85 p.p.</td></tr>
             </table>
           </div>
         </div>
@@ -730,22 +819,26 @@
           <div data-anim style="--d:1">
             <table class="tbl mini sims">
               <tr><th></th><th style="text-align:right">Simulação 01<br>2026 · tributos atuais</th><th style="text-align:right">Simulação 02<br>2027 · CBS sem repasse</th><th style="text-align:right">Simulação 03<br>2027 · CBS com repasse</th></tr>
-              <tr><td class="k">Bruto na nota fiscal</td><td class="v">215.837,80</td><td class="v">215.837,80</td><td class="v">238.665,73</td></tr>
+              <tr><td class="k">Bruto na nota fiscal</td><td class="v">215.837,80</td><td class="v">215.837,80</td><td class="v">235.920,52</td></tr>
               <tr><td class="k">PIS 0,65%</td><td class="v m">−1.402,95</td><td class="v m">—</td><td class="v m">—</td></tr>
               <tr><td class="k">Cofins 3%</td><td class="v m">−6.475,13</td><td class="v m">—</td><td class="v m">—</td></tr>
-              <tr><td class="k">CBS 11,3468%</td><td class="v m">—</td><td class="v m">−24.490,68</td><td class="v m">−27.080,92</td></tr>
-              <tr><td class="k">ISS 5%</td><td class="v m">−10.791,89</td><td class="v m">−10.791,89</td><td class="v m">−11.933,29</td></tr>
-              <tr><td class="k">IRPJ 8%</td><td class="v m">−17.267,02</td><td class="v m">−17.267,02</td><td class="v m">−19.093,26</td></tr>
-              <tr><td class="k">CSLL 2,88%</td><td class="v m">−6.216,12</td><td class="v m">−6.216,12</td><td class="v m">−6.873,57</td></tr>
-              <tr class="sub"><td class="k">Carga tributária</td><td class="v">−42.153,11</td><td class="v">−58.765,71</td><td class="v">−64.981,04</td></tr>
-              <tr class="tot"><td class="k">Líquido Nômade</td><td class="v">173.684,69</td><td class="v">157.072,09</td><td class="v">173.684,69</td></tr>
+              <tr><td class="k">CBS 10,5%</td><td class="v m">—</td><td class="v m">−22.662,97</td><td class="v m">−24.771,65</td></tr>
+              <tr><td class="k">ISS 5%</td><td class="v m">−10.791,89</td><td class="v m">−10.791,89</td><td class="v m">−11.796,03</td></tr>
+              <tr><td class="k">IRPJ 8%</td><td class="v m">−17.267,02</td><td class="v m">−17.267,02</td><td class="v m">−18.873,64</td></tr>
+              <tr><td class="k">CSLL 2,88%</td><td class="v m">−6.216,12</td><td class="v m">−6.216,12</td><td class="v m">−6.794,51</td></tr>
+              <tr class="sub"><td class="k">Carga tributária</td><td class="v">−42.153,11</td><td class="v">−56.938,00</td><td class="v">−62.235,83</td></tr>
+              <tr class="tot"><td class="k">Líquido Nômade</td><td class="v">173.684,69</td><td class="v">158.899,80</td><td class="v">173.684,69</td></tr>
               <tr class="grp"><td colspan="4">grupo mdne</td></tr>
-              <tr><td class="k">Crédito ao tomador · CBS</td><td class="v">0,00</td><td class="v">−24.490,68</td><td class="v">−27.080,92</td></tr>
-              <tr class="tot"><td class="k">Valor MDNE após o crédito</td><td class="v">215.837,80</td><td class="v">191.347,12</td><td class="v">211.584,81</td></tr>
+              <tr><td class="k">Crédito ao tomador · CBS</td><td class="v">0,00</td><td class="v">−22.662,97</td><td class="v">−24.771,65</td></tr>
+              <tr class="tot"><td class="k">Valor MDNE após o crédito</td><td class="v">215.837,80</td><td class="v">193.174,83</td><td class="v">211.148,87</td></tr>
+              <tr class="grp"><td colspan="4" style="padding-top:min(1.6cqw,2.8cqh)">condomínio fechado · por lançamento</td></tr>
+              <tr><td class="k">Bruto na nota fiscal</td><td class="v">50.000,00</td><td class="v">50.000,00</td><td class="v">54.652,27</td></tr>
+              <tr><td class="k">Líquido Nômade</td><td class="v">40.235,00</td><td class="v">36.810,00</td><td class="v">40.235,00</td></tr>
+              <tr><td class="k">Valor MDNE após o crédito</td><td class="v">50.000,00</td><td class="v">44.750,00</td><td class="v">48.913,78</td></tr>
             </table>
           </div>
         </div>
-        <p class="close" data-anim style="--d:2">Na simulação 02, a Nômade perde <b>R$&nbsp;16.612,60 por mês</b>. Na 03, mantém o líquido de 2026 e a MDNE paga <b>R$&nbsp;4.252,99 a menos por mês</b> depois do crédito.</p>
+        <p class="close" data-anim style="--d:2">Na simulação 02, a Nômade perde <b>R$&nbsp;14.784,89 por mês</b>. Na 03, mantém o líquido de 2026 e a MDNE paga <b>R$&nbsp;4.688,93 a menos por mês</b> depois do crédito.</p>
       </div>
     </div>
   </section>
@@ -769,7 +862,7 @@
         <h2 class="ttl" data-anim style="--d:1">Ajuste anual</h2>
         <div class="cols c3 grow fitup kpis" data-max="1.3" style="margin-top:min(2.4cqw,4.2cqh);align-content:center">
           <div data-anim style="--d:2"><div class="crule"></div><span class="sp">índice</span><span class="big">IPCA</span><p class="body">Reajuste anual dos contratos.</p></div>
-          <div data-anim style="--d:3"><div class="crule"></div><span class="sp">projeção 2027</span><span class="big">5,11%</span><p class="body">Projeção do Boletim Focus.</p></div>
+          <div data-anim style="--d:3"><div class="crule"></div><span class="sp">projeção 2027</span><span class="big">5,15%</span><p class="body">Projeção do Boletim Focus.</p></div>
           <div data-anim style="--d:4"><div class="crule"></div><span class="sp">aplicação</span><span class="big">jan/27</span><p class="body">Ou na data-base de cada contrato.</p></div>
         </div>
       </div>
@@ -790,22 +883,26 @@
   <section class="slide" data-sec="3">
     <div class="card light" data-foot="inflação 2027 · total">
       <div class="ct">
-        <p class="kick" data-anim style="--d:0">Inflação 2027 · total mensal de fees · CBS com repasse integral e IPCA de 5,11%</p>
+        <p class="kick" data-anim style="--d:0">Inflação 2027 · total mensal de fees · CBS com repasse integral e IPCA de 5,15%</p>
         <div class="grow fitup" data-max="1.35" style="display:flex;flex-direction:column;justify-content:center;min-height:0">
           <div data-anim style="--d:1">
             <table class="tbl mini">
               <tr><th></th><th style="text-align:right">Valor atual<br>2026</th><th style="text-align:right">Projetado<br>com CBS</th><th style="text-align:right">Projetado<br>com CBS + IPCA</th></tr>
-              <tr><td class="k">Bruto na nota fiscal</td><td class="v">215.837,80</td><td class="v">238.665,73</td><td class="v">250.861,57</td></tr>
-              <tr><td class="k">CBS 11,3468%</td><td class="v m">—</td><td class="v m">−27.080,92</td><td class="v m">−28.464,76</td></tr>
-              <tr><td class="k">PIS, Cofins, ISS, IRPJ e CSLL</td><td class="v m">−42.153,11</td><td class="v m">−37.900,12</td><td class="v m">−39.836,83</td></tr>
-              <tr class="tot"><td class="k">Líquido Nômade</td><td class="v">173.684,69</td><td class="v">173.684,69</td><td class="v">182.559,98</td></tr>
+              <tr><td class="k">Bruto na nota fiscal</td><td class="v">215.837,80</td><td class="v">235.920,52</td><td class="v">248.070,41</td></tr>
+              <tr><td class="k">CBS 10,5%</td><td class="v m">—</td><td class="v m">−24.771,65</td><td class="v m">−26.047,39</td></tr>
+              <tr><td class="k">PIS, Cofins, ISS, IRPJ e CSLL</td><td class="v m">−42.153,11</td><td class="v m">−37.464,18</td><td class="v m">−39.393,58</td></tr>
+              <tr class="tot"><td class="k">Líquido Nômade</td><td class="v">173.684,69</td><td class="v">173.684,69</td><td class="v">182.629,44</td></tr>
               <tr class="grp"><td colspan="4">grupo mdne</td></tr>
-              <tr><td class="k">Crédito ao tomador · CBS</td><td class="v">0,00</td><td class="v">−27.080,92</td><td class="v">−28.464,76</td></tr>
-              <tr class="tot"><td class="k">Valor bruto MDNE após o crédito</td><td class="v">215.837,80</td><td class="v">211.584,81</td><td class="v">222.396,81</td></tr>
+              <tr><td class="k">Crédito ao tomador · CBS</td><td class="v">0,00</td><td class="v">−24.771,65</td><td class="v">−26.047,39</td></tr>
+              <tr class="tot"><td class="k">Valor bruto MDNE após o crédito</td><td class="v">215.837,80</td><td class="v">211.148,87</td><td class="v">222.023,02</td></tr>
+              <tr class="grp"><td colspan="4" style="padding-top:min(1.8cqw,3.2cqh)">condomínio fechado · por lançamento</td></tr>
+              <tr><td class="k">Bruto na nota fiscal</td><td class="v">50.000,00</td><td class="v">54.652,27</td><td class="v">57.466,86</td></tr>
+              <tr><td class="k">Líquido Nômade</td><td class="v">40.235,00</td><td class="v">40.235,00</td><td class="v">42.307,10</td></tr>
+              <tr><td class="k">Valor bruto MDNE após o crédito</td><td class="v">50.000,00</td><td class="v">48.913,78</td><td class="v">51.432,84</td></tr>
             </table>
           </div>
         </div>
-        <p class="close" data-anim style="--d:2">Com CBS e IPCA, a MDNE paga <b>R$&nbsp;222.396,81 por mês</b> após o crédito: <b>R$&nbsp;6.559,01 a mais</b> que hoje (+3,04%), abaixo dos 5,11% da inflação.</p>
+        <p class="close" data-anim style="--d:2">Com CBS e IPCA, a MDNE paga <b>R$&nbsp;222.023,02 por mês</b> após o crédito: <b>R$&nbsp;6.185,22 a mais</b> que hoje (+2,87%), abaixo dos 5,15% da inflação.</p>
       </div>
     </div>
   </section>
@@ -813,24 +910,27 @@
   <section class="slide" data-sec="3">
     <div class="card dark" data-foot="inflação 2027 · por contrato">
       <div class="ct">
-        <p class="kick" data-anim style="--d:0">Inflação 2027 · contrato a contrato · CBS com repasse integral e IPCA de 5,11%</p>
+        <p class="kick" data-anim style="--d:0">Inflação 2027 · contrato a contrato · CBS com repasse integral e IPCA de 5,15%</p>
         <div class="grow fitup" data-max="1.3" style="display:flex;flex-direction:column;justify-content:center;min-height:0">
           <div data-anim style="--d:1">
             <table class="tbl mini">
               <tr><th>Contrato</th><th style="text-align:right">Valor 2026</th><th style="text-align:right">Bruto<br>atualizado</th><th style="text-align:right">Líquido<br>atualizado</th><th style="text-align:right">Bruto MDNE<br>após crédito CBS</th></tr>
               <tr class="grp"><td colspan="5">fees mensais</td></tr>
-              <tr><td class="k">MDNE · Institucional</td><td class="v m">77.968,80</td><td class="v">90.620,72</td><td class="v">65.947,59</td><td class="v">80.338,17</td></tr>
-              <tr><td class="k">MDNE · Inbound</td><td class="v m">31.500,00</td><td class="v">36.611,47</td><td class="v">26.643,34</td><td class="v">32.457,24</td></tr>
-              <tr><td class="k">MDNE · Trade</td><td class="v m">17.199,00</td><td class="v">19.989,87</td><td class="v">14.547,27</td><td class="v">17.721,66</td></tr>
-              <tr><td class="k">MDNE · Vendas</td><td class="v m">11.466,00</td><td class="v">13.326,58</td><td class="v">9.698,17</td><td class="v">11.814,44</td></tr>
-              <tr><td class="k">Moura Dubeux · Digital</td><td class="v m">45.864,00</td><td class="v">53.306,30</td><td class="v">38.792,70</td><td class="v">47.257,74</td></tr>
-              <tr><td class="k">Mood · Digital</td><td class="v m">21.840,00</td><td class="v">25.383,96</td><td class="v">18.472,71</td><td class="v">22.503,69</td></tr>
-              <tr><td class="k">Ún1ca · Digital</td><td class="v m">10.000,00</td><td class="v">11.622,67</td><td class="v">8.458,20</td><td class="v">10.303,87</td></tr>
-              <tr class="tot"><td class="k">Total mensal</td><td class="v">215.837,80</td><td class="v">250.861,57</td><td class="v">182.559,98</td><td class="v">222.396,81</td></tr>
+              <tr><td class="k">MDNE · Institucional</td><td class="v m">77.968,80</td><td class="v">89.612,46</td><td class="v">65.972,69</td><td class="v">80.203,15</td></tr>
+              <tr><td class="k">MDNE · Inbound</td><td class="v m">31.500,00</td><td class="v">36.204,12</td><td class="v">26.653,47</td><td class="v">32.402,69</td></tr>
+              <tr><td class="k">MDNE · Trade</td><td class="v m">17.199,00</td><td class="v">19.767,45</td><td class="v">14.552,80</td><td class="v">17.691,87</td></tr>
+              <tr><td class="k">MDNE · Vendas</td><td class="v m">11.466,00</td><td class="v">13.178,28</td><td class="v">9.701,86</td><td class="v">11.794,56</td></tr>
+              <tr><td class="k">MDNE · Digital</td><td class="v m">10.000,00</td><td class="v">11.493,37</td><td class="v">8.461,42</td><td class="v">10.286,57</td></tr>
+              <tr><td class="k">Moura Dubeux · Digital</td><td class="v m">45.864,00</td><td class="v">52.713,21</td><td class="v">38.807,46</td><td class="v">47.178,32</td></tr>
+              <tr><td class="k">Mood · Digital / Institucional</td><td class="v m">21.840,00</td><td class="v">25.101,52</td><td class="v">18.479,74</td><td class="v">22.465,86</td></tr>
+              <tr><td class="k">Ún1ca · Digital / Institucional</td><td class="v m">10.000,00</td><td class="v">11.493,37</td><td class="v">8.461,42</td><td class="v">10.286,57</td></tr>
+              <tr class="tot"><td class="k">Total mensal</td><td class="v">225.837,80</td><td class="v">259.563,78</td><td class="v">191.090,86</td><td class="v">232.309,59</td></tr>
+              <tr class="grp"><td colspan="5" style="padding-top:min(2.4cqw,4.2cqh)">remuneração fixa por lançamento</td></tr>
+              <tr><td class="k">Moura Dubeux · condomínio fechado</td><td class="v m">50.000,00</td><td class="v">57.466,86</td><td class="v">42.307,10</td><td class="v">51.432,84</td></tr>
             </table>
           </div>
         </div>
-        <p class="why" data-anim style="--d:2">Bruto atualizado = líquido 2026 corrigido pelo IPCA ÷ (1 − 27,2268%).</p>
+        <p class="why" data-anim style="--d:2"><b>Impacto do ajuste para a MDNE, após o crédito da CBS: +2,87% sobre os valores de 2026</b>, igual em todos os contratos e no condomínio fechado, abaixo dos 5,15% do IPCA. Bruto atualizado = líquido 2026 corrigido pelo IPCA ÷ (1 − 26,38%).</p>
       </div>
     </div>
   </section>
@@ -855,19 +955,20 @@
         <div class="grow" style="display:flex;flex-direction:column;justify-content:center;min-height:0">
           <div data-anim style="--d:2">
             <div class="bx bxv lanc bxf">
-              <div><b>Moura Dubeux<br>Condomínio fechado</b><span class="tp">valor fixo por lançamento</span><span class="vl">R$ 50.000,00</span><span class="kv"><span><i>lançamentos</i><em>9</em></span><span><i>faturado</i><em>R$ 450.000,00</em></span></span></div>
+              <div><b>Moura Dubeux<br>Condomínio fechado</b><span class="tp">valor fixo por lançamento</span><span class="vl">R$ 50.000,00</span><span class="kv"><span><i>lançamentos</i><em>7*</em></span><span><i>faturado</i><em>R$ 350.000,00</em></span></span></div>
               <div><b>Moura Dubeux<br>Incorporação</b><span class="tp">% do vgv do lançamento</span><span class="vl">0,20%</span><span class="kv"><span><i>lançamentos</i><em>0</em></span><span><i>faturado</i><em>R$ 0,00</em></span></span></div>
               <div><b>Mood</b><span class="tp">% do vgv do lançamento</span><span class="vl">0,12%</span><span class="kv"><span><i>lançamentos</i><em>6</em></span><span><i>faturado</i><em>R$ 444.315,28</em></span></span></div>
               <div><b>Ún1ca</b><span class="tp">% do vgv do lançamento</span><span class="vl">0,08%</span><span class="kv"><span><i>lançamentos</i><em>4</em></span><span><i>faturado</i><em>R$ 30.290,69</em></span></span></div>
             </div>
             <div class="bxn">
-              <ul><li>Beach Class Milagres</li><li>Beach Class Bahia</li><li>Moura Dubeux Plaza</li><li>Salvador 220</li><li>Cyano</li><li>Beach Class Macêdo</li><li>Beach Class João Pessoa</li><li>Vert Macêdo</li><li>Beach Class Essence</li></ul>
+              <ul><li>Beach Class Milagres</li><li>Beach Class Bahia</li><li>Moura Dubeux Plaza</li><li>Beach Class Macêdo</li><li>Beach Class João Pessoa</li><li>Vert Macêdo</li><li>Beach Class Essence</li></ul>
               <ul><li class="vz">Nenhum lançamento em 2026</li></ul>
               <ul><li>Mood Shopping</li><li>Mood Jacarecica</li><li>Mood Sol Bahia</li><li>Mood Guararapes</li><li>Mood Boulevard</li><li>Mood Jardim Europa</li></ul>
               <ul><li>Ún1ca Veredas</li><li>Ún1ca Benfica</li><li>Ún1ca Cardeal</li><li>Ún1ca Horto</li></ul>
             </div>
           </div>
         </div>
+        <p class="why" data-anim style="--d:3">*Exceto Salvador 220 e Cyano. Mood e Ún1ca: variável faturado de janeiro a setembro de 2026.</p>
       </div>
     </div>
   </section>
@@ -881,44 +982,22 @@
           <div data-anim style="--d:2">
             <table class="tbl mini">
               <tr><th>Contrato</th><th style="text-align:right">% atual</th><th style="text-align:right">% com<br>repasse</th><th style="text-align:right">Faturado<br>jan–set/26</th><th style="text-align:right">Nômade perde<br>sem repasse</th><th style="text-align:right">Faturado<br>com repasse</th><th style="text-align:right">MDNE após<br>crédito CBS</th></tr>
-              <tr><td class="k">Mood</td><td class="v m">0,12%</td><td class="v">0,1327%</td><td class="v">444.315,28</td><td class="v m">−34.198,06</td><td class="v">491.307,93</td><td class="v">435.560,20</td></tr>
-              <tr><td class="k">Ún1ca</td><td class="v m">0,08%</td><td class="v">0,0885%</td><td class="v">30.290,69</td><td class="v m">−2.331,41</td><td class="v">33.494,36</td><td class="v">29.693,82</td></tr>
-              <tr><td class="k">MD · Incorporação</td><td class="v m">0,20%</td><td class="v">0,2212%</td><td class="v">0,00</td><td class="v m">0,00</td><td class="v">0,00</td><td class="v">0,00</td></tr>
-              <tr class="tot"><td class="k">Total</td><td></td><td></td><td class="v">474.605,97</td><td class="v">−36.529,47</td><td class="v">524.802,29</td><td class="v">465.254,02</td></tr>
+              <tr><td class="k">Mood</td><td class="v m">0,12%</td><td class="v">0,1312%</td><td class="v">444.315,28</td><td class="v m">−30.435,60</td><td class="v">485.656,76</td><td class="v">434.662,80</td></tr>
+              <tr><td class="k">Ún1ca</td><td class="v m">0,12%</td><td class="v">0,1312%</td><td class="v">30.290,69</td><td class="v m">−2.074,91</td><td class="v">33.109,10</td><td class="v">29.632,64</td></tr>
+              <tr><td class="k">MD · Incorporação</td><td class="v m">0,20%</td><td class="v">0,2186%</td><td class="v">0,00</td><td class="v m">0,00</td><td class="v">0,00</td><td class="v">0,00</td></tr>
+              <tr class="tot"><td class="k">Total</td><td></td><td></td><td class="v">474.605,97</td><td class="v">−32.510,51</td><td class="v">518.765,86</td><td class="v">464.295,44</td></tr>
             </table>
           </div>
         </div>
-        <p class="close" data-anim style="--d:3">Sem repasse, a Nômade perde <b>R$&nbsp;36.529,47</b> nos lançamentos Mood e Ún1ca de 2026. Com repasse, a MDNE credita a CBS e paga <b>R$&nbsp;9.351,95 a menos</b> que hoje. No ano, cerca de R$&nbsp;48 mil e R$&nbsp;12 mil.</p>
+        <p class="close" data-anim style="--d:3">Sem repasse, a Nômade perde <b>R$&nbsp;32.510,51</b> nos lançamentos Mood e Ún1ca de 2026. Com repasse, a MDNE credita a CBS e paga <b>R$&nbsp;10.310,53 a menos</b> que hoje. No ano, cerca de R$&nbsp;43 mil e R$&nbsp;13 mil.</p>
       </div>
     </div>
   </section>
 
   <section class="slide" data-sec="4">
-    <div class="card dark" data-foot="04.1 · condomínio fechado">
+    <div class="card dark" data-foot="04.1 · ún1ca">
       <div class="ct" style="justify-content:flex-end;padding-bottom:min(2cqw,3.5cqh)">
         <span class="n" data-anim style="--d:1;font-size:min(9cqw,16cqh)">04.1</span>
-        <h2 class="ttl xl" data-anim style="--d:2">Condomínio fechado.</h2>
-        <div class="rule" data-anim="line" style="--d:3;margin:min(1.6cqw,2.8cqh) 0"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="slide" data-sec="4">
-    <div class="card light" data-foot="condomínio fechado · em estudo">
-      <div class="ct">
-        <p class="kick" data-anim style="--d:0">Condomínio fechado · novo modelo</p>
-        <div class="grow" style="display:flex;flex-direction:column;justify-content:center;min-height:0">
-          <span class="pill" data-anim style="--d:1;margin-bottom:min(1.8cqw,3.2cqh)"><i></i>em estudo</span>
-          <h2 class="ttl lg" data-anim style="--d:2;line-height:1.16;color:var(--c-ink)">Simulação e proposta com o combo de vídeo e imagens no novo modelo de condomínio fechado.</h2>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="slide" data-sec="4">
-    <div class="card dark" data-foot="04.2 · ún1ca">
-      <div class="ct" style="justify-content:flex-end;padding-bottom:min(2cqw,3.5cqh)">
-        <span class="n" data-anim style="--d:1;font-size:min(9cqw,16cqh)">04.2</span>
         <h2 class="ttl xl" data-anim style="--d:2">Ún1ca.</h2>
         <div class="rule" data-anim="line" style="--d:3;margin:min(1.6cqw,2.8cqh) 0"></div>
       </div>
@@ -932,7 +1011,7 @@
         <h2 class="ttl" data-anim style="--d:1">Um contrato deficitário</h2>
         <div class="two grow fitup" data-max="1.3" style="margin-top:min(1.8cqw,3.2cqh);align-content:center">
           <div class="lvl" data-anim style="--d:2">
-            <div class="rt"><b>Fee digital</b><span>R$ 10.000,00 por mês · R$ 120 mil no ano</span></div>
+            <div class="rt"><b>Fee digital</b><span>R$ 10.000,00 por mês</span></div>
             <div class="rt"><b>Lançamento</b><span>0,08% do VGV, dois terços do que paga a Mood</span></div>
           </div>
           <div class="kpis" data-anim style="--d:3">
@@ -1035,131 +1114,42 @@
     </div>
   </section>
 
-  <!-- ================= 05 PERFORMANCE ================= -->
+  <!-- ================= 06 NEGOCIAÇÕES ================= -->
   <section class="slide" data-sec="5">
-    <div class="card dark" data-foot="05 · performance">
+    <div class="card dark" data-foot="05 · negociações contratos">
       <div class="ct" style="justify-content:flex-end;padding-bottom:min(2cqw,3.5cqh)">
         <span class="n" data-anim style="--d:1;font-size:min(9cqw,16cqh)">05</span>
-        <h2 class="ttl xl" data-anim style="--d:2">Performance.</h2>
-        <div class="rule" data-anim="line" style="--d:3;margin:min(1.6cqw,2.8cqh) 0"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="slide" data-sec="5">
-    <div class="card dark" data-foot="performance · overview">
-      <div class="ct">
-        <p class="kick" data-anim style="--d:0">Performance · digital · principais métricas · janeiro a setembro de 2026</p>
-        <h2 class="ttl" data-anim style="--d:1">Overview do digital</h2>
-        <div class="grow" style="display:flex;flex-direction:column;justify-content:center;gap:min(3.2cqw,5.6cqh);min-height:0">
-          <div class="cols c3 kpis ovk" data-anim style="--d:2">
-            <div><div class="crule"></div><span class="sp">investimento total em mídia</span><span class="big">—</span></div>
-            <div class="divx"><div class="crule"></div><span class="sp">meta</span><span class="big">—</span></div>
-            <div class="divx"><div class="crule"></div><span class="sp">google</span><span class="big">—</span></div>
-          </div>
-          <div class="cols c4 kpis ovk" data-anim style="--d:3">
-            <div><div class="crule"></div><span class="sp">leads</span><span class="big">—</span></div>
-            <div class="divx"><div class="crule"></div><span class="sp">visitas</span><span class="big">—</span></div>
-            <div class="divx"><div class="crule"></div><span class="sp">conversões</span><span class="big">—</span></div>
-            <div class="divx"><div class="crule"></div><span class="sp">taxa média de conversão</span><span class="big">—</span></div>
-          </div>
-        </div>
-        <div class="need" data-anim style="--d:4"><b>insumos</b>investimento em mídia (total, Meta e Google) · leads · visitas · conversões · taxa média de conversão · janeiro a setembro de 2026</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="slide" data-sec="5">
-    <div class="card light" data-foot="performance · digital">
-      <div class="ct">
-        <p class="kick" data-anim style="--d:0">Performance · variável digital · faturamento mensal · janeiro a setembro de 2026</p>
-        <div class="cols c3 kpis" data-anim style="--d:1">
-          <div><span class="sp">valor total</span><span class="big">R$ 512.026,86</span></div>
-          <div class="divx"><span class="sp">média mensal</span><span class="big">R$ 56.891,87</span></div>
-          <div class="divx"><span class="sp">percentual do variável</span><span class="big">0,20%</span></div>
-        </div>
-        <div class="grow fitup" data-max="1.3" style="display:flex;flex-direction:column;justify-content:flex-start;min-height:0;margin-top:min(2.4cqw,4.2cqh)">
-          <div data-anim style="--d:2">
-            <table class="tbl mini">
-              <tr><th>Mês</th><th style="text-align:right">VGV vendido digital</th><th></th><th style="text-align:right">Variável digital</th></tr>
-              <tr><td class="k">Janeiro</td><td class="v m">35.255.947,83</td><td class="barc"><i style="width:60.6%"></i></td><td class="v">70.511,91</td></tr>
-              <tr><td class="k">Fevereiro</td><td class="v m">30.261.994,14</td><td class="barc"><i style="width:52.0%"></i></td><td class="v">60.523,98</td></tr>
-              <tr><td class="k">Março</td><td class="v m">58.226.068,01</td><td class="barc"><i style="width:100.0%"></i></td><td class="v">116.452,13</td></tr>
-              <tr><td class="k">Abril</td><td class="v m">10.559.248,26</td><td class="barc"><i style="width:18.1%"></i></td><td class="v">21.118,50</td></tr>
-              <tr><td class="k">Maio</td><td class="v m">12.402.660,11</td><td class="barc"><i style="width:21.3%"></i></td><td class="v">24.805,31</td></tr>
-              <tr><td class="k">Junho</td><td class="v m">29.097.186,74</td><td class="barc"><i style="width:50.0%"></i></td><td class="v">58.194,38</td></tr>
-              <tr><td class="k">Julho</td><td class="v m">40.338.772,32</td><td class="barc"><i style="width:69.3%"></i></td><td class="v">80.677,54</td></tr>
-              <tr><td class="k">Agosto</td><td class="v m">24.912.464,51</td><td class="barc"><i style="width:42.8%"></i></td><td class="v">49.824,92</td></tr>
-              <tr><td class="k">Setembro</td><td class="v m">14.959.095,29</td><td class="barc"><i style="width:25.7%"></i></td><td class="v">29.918,19</td></tr>
-              <tr class="tot"><td class="k">Total</td><td class="v">256.013.437,21</td><td></td><td class="v">512.026,86</td></tr>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="slide" data-sec="5">
-    <div class="card dark" data-foot="performance · tributo no percentual">
-      <div class="ct">
-        <p class="kick" data-anim style="--d:0">Performance · variável digital · repasse da CBS no percentual · janeiro a setembro de 2026</p>
-        <h2 class="ttl" data-anim style="--d:1">O tributo dentro do percentual.</h2>
-        <div class="grow fitup" data-max="1.6" style="display:flex;flex-direction:column;justify-content:center;min-height:0;margin-top:min(1.2cqw,2.1cqh)">
-          <div data-anim style="--d:2">
-            <table class="tbl mini">
-              <tr><th>Contrato</th><th style="text-align:right">% atual</th><th style="text-align:right">% com<br>repasse</th><th style="text-align:right">Faturado<br>jan–set/26</th><th style="text-align:right">Nômade perde<br>sem repasse</th><th style="text-align:right">Faturado<br>com repasse</th><th style="text-align:right">MDNE após<br>crédito CBS</th></tr>
-              <tr class="tot"><td class="k">Variável digital</td><td class="v m">0,20%</td><td class="v">0,2212%</td><td class="v">512.026,86</td><td class="v">−39.409,68</td><td class="v">566.180,98</td><td class="v">501.937,56</td></tr>
-            </table>
-          </div>
-        </div>
-        <p class="close" data-anim style="--d:3">Sem repasse, a Nômade perde <b>R$&nbsp;39.409,68</b> no variável digital de 2026. Com repasse, a MDNE credita a CBS e paga <b>R$&nbsp;10.089,30 a menos</b> que hoje.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="slide" data-sec="5">
-    <div class="card light" data-foot="performance · md vendas">
-      <div class="ct">
-        <p class="kick" data-anim style="--d:0">Performance · digital</p>
-        <div class="grow" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:0">
-          <h2 class="ttl lg" data-anim style="--d:1;line-height:1.16;color:var(--c-ink);max-width:88%">Por que o digital deveria estar na MDNE Vendas e não no Marketing?</h2>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= 06 NEGOCIAÇÕES ================= -->
-  <section class="slide" data-sec="6">
-    <div class="card dark" data-foot="06 · negociações contratos">
-      <div class="ct" style="justify-content:flex-end;padding-bottom:min(2cqw,3.5cqh)">
-        <span class="n" data-anim style="--d:1;font-size:min(9cqw,16cqh)">06</span>
         <h2 class="ttl xl" data-anim style="--d:2;line-height:1.12">Negociações contratos.</h2>
         <div class="rule" data-anim="line" style="--d:3;margin:min(1.6cqw,2.8cqh) 0"></div>
       </div>
     </div>
   </section>
 
-  <section class="slide" data-sec="6">
+  <section class="slide" data-sec="5">
     <div class="card dark" data-foot="negociações · inbound">
       <div class="ct">
         <p class="kick" data-anim style="--d:0">Negociações · contrato de Inbound</p>
         <h2 class="ttl" data-anim style="--d:1">A redução do Inbound.</h2>
-        <div class="two grow fitup" data-max="1.4" style="margin-top:min(1.8cqw,3.2cqh);align-content:center">
-          <div class="lvl" data-anim style="--d:2"><div class="crule"></div><h4 class="h4" style="margin-bottom:.4em">Hoje</h4>
-            <div class="rt"><b>Valor mensal</b><span>R$ 31.500,00 · R$ 378 mil no ano</span></div>
+        <div class="two grow fitup" data-max="1.3" style="margin-top:min(1.8cqw,3.2cqh);align-content:center">
+          <div data-anim style="--d:2"><div class="crule"></div>
+            <span class="sp">resultado obtido · vgv gerado</span>
+            <span class="big" style="font-family:var(--heavy);font-size:min(3.6cqw,6.2cqh);line-height:1;display:block;margin:min(.3cqw,.5cqh) 0 min(1cqw,1.8cqh)">R$ 5.538.000</span>
+            <div class="rule" style="margin:min(.6cqw,1cqh) 0 min(1cqw,1.8cqh)"></div>
+            <span class="sp">empreendimentos com venda</span>
+            <span class="big" style="font-family:var(--heavy);font-size:min(3.6cqw,6.2cqh);line-height:1;display:block;margin-top:min(.3cqw,.5cqh)">4</span>
           </div>
-          <div class="lvl" data-anim style="--d:3"><div class="crule"></div><h4 class="h4" style="margin-bottom:.4em">Proposta</h4>
-            <div class="rt"><b>Valor mensal</b><span>R$ 25.000,00 · R$ 300 mil no ano</span></div>
-            <div class="rt"><b>Redução</b><span>−R$ 6.500,00 por mês · −20,6%</span></div>
-            <div class="rt"><b>Motivo</b><span>Equalizar o contrato ao resultado obtido.</span></div>
+          <div class="lvl" data-anim style="--d:3"><div class="crule"></div><h4 class="h4" style="margin-bottom:.4em">Proposta · R$ 25.000,00 por mês</h4>
+            <div class="rt"><b>Contra o valor de hoje <small style="text-transform:none">R$ 31.500,00</small></b><span>−20,6%</span></div>
+            <div class="rt"><b>Contra o valor 2027 com CBS e IPCA <small style="text-transform:none">R$ 36.204,12</small></b><span>−30,9% · a Nômade abre mão do repasse da CBS e da inflação</span></div>
+            <div class="rt"><b>Crédito de CBS da MDNE <small style="text-transform:none">10,5% de R$ 25 mil</small></b><span>R$ 2.625,00 por mês · custo efetivo de R$ 22.375,00</span></div>
           </div>
         </div>
-        <div class="neg" data-anim style="--d:4"><span class="sp">efeito na receita anual da nômade</span><span class="ttl">−R$ 78 mil</span></div>
+        <p class="why" data-anim style="--d:4">Proposta para equalizar o contrato ao resultado obtido. Valor 2027 com CBS (repasse integral) e IPCA de 5,15%.</p>
       </div>
     </div>
   </section>
 
-  <section class="slide" data-sec="6">
+  <section class="slide" data-sec="5">
     <div class="card light" data-foot="negociações · digital mdne">
       <div class="ct">
         <p class="kick" data-anim style="--d:0">Negociações · novo contrato Digital MDNE</p>
@@ -1168,19 +1158,18 @@
           <div class="lvl" data-anim style="--d:2">
             <div class="rt"><b>Escopo</b><span>Já executado pela Nômade, mas fora do orçamento de 2026: o fee MDNE Digital ficou sem remuneração.</span></div>
             <div class="rt"><b>Início</b><span>Negociado para começar em janeiro de 2027.</span></div>
-            <div class="rt"><b>Valor mensal</b><span>R$ 10.000,00 · R$ 120 mil no ano</span></div>
           </div>
         </div>
-        <div class="neg" data-anim style="--d:3"><span class="sp">efeito na receita anual da nômade</span><span class="ttl">+R$ 120 mil</span></div>
+        <div class="neg" data-anim style="--d:3"><span class="sp">valor mensal 2027 com cbs e ipca de 5,15%</span><span class="ttl">R$ 11.493,37</span></div>
       </div>
     </div>
   </section>
 
   <!-- ================= 07 RESUMO ================= -->
-  <section class="slide" data-sec="7">
-    <div class="card dark" data-foot="07 · resumo">
+  <section class="slide" data-sec="6">
+    <div class="card dark" data-foot="06 · resumo">
       <div class="ct" style="justify-content:flex-end;padding-bottom:min(2cqw,3.5cqh)">
-        <span class="n" data-anim style="--d:1;font-size:min(9cqw,16cqh)">07</span>
+        <span class="n" data-anim style="--d:1;font-size:min(9cqw,16cqh)">06</span>
         <h2 class="ttl xl" data-anim style="--d:2">Resumo.</h2>
         <div class="rule" data-anim="line" style="--d:3;margin:min(1.6cqw,2.8cqh) 0"></div>
         <p class="sub" data-anim style="--d:4">De 2026 para 2027, em receita bruta e líquida.</p>
@@ -1188,7 +1177,7 @@
     </div>
   </section>
 
-  <section class="slide" data-sec="7">
+  <section class="slide" data-sec="6">
     <div class="card light" data-foot="resumo · 2026 para 2027">
       <div class="ct">
         <p class="kick" data-anim style="--d:0">Resumo · o que foi tratado</p>
@@ -1196,12 +1185,102 @@
         <div class="cols c4 grow fitup" data-max="1.3" style="margin-top:min(2.4cqw,4.2cqh);align-content:center;row-gap:min(2.6cqw,4.6cqh)">
           <div data-anim style="--d:2"><div class="crule"></div><span class="n">01</span><h4 class="h4" style="margin:.5em 0">Repasse da CBS</h4><p class="body">CBS no lugar de PIS e Cofins, com crédito integral para a MDNE.</p></div>
           <div data-anim style="--d:3"><div class="crule"></div><span class="n">02</span><h4 class="h4" style="margin:.5em 0">Inflação</h4><p class="body">Reajuste anual dos contratos pelo IPCA.</p></div>
-          <div data-anim style="--d:4"><div class="crule"></div><span class="n">03</span><h4 class="h4" style="margin:.5em 0">Lançamentos</h4><p class="body">Percentuais atualizados pela CBS.</p></div>
-          <div data-anim style="--d:5"><div class="crule"></div><span class="n">04</span><h4 class="h4" style="margin:.5em 0">Condomínio fechado</h4><p class="body">Novo modelo com combo de vídeo e imagens, em estudo.</p></div>
-          <div data-anim style="--d:6"><div class="crule"></div><span class="n">05</span><h4 class="h4" style="margin:.5em 0">Ún1ca</h4><p class="body">Fee e percentual de lançamento nivelados com a Mood.</p></div>
-          <div data-anim style="--d:7"><div class="crule"></div><span class="n">06</span><h4 class="h4" style="margin:.5em 0">Performance</h4><p class="body">Variável digital com a CBS e o digital na MDNE Vendas.</p></div>
-          <div data-anim style="--d:8"><div class="crule"></div><span class="n">07</span><h4 class="h4" style="margin:.5em 0">Inbound</h4><p class="body">Redução para equalizar ao resultado obtido.</p></div>
-          <div data-anim style="--d:9"><div class="crule"></div><span class="n">08</span><h4 class="h4" style="margin:.5em 0">Digital MDNE</h4><p class="body">Novo contrato, com escopo já executado, a partir de 2027.</p></div>
+          <div data-anim style="--d:4"><div class="crule"></div><span class="n">03</span><h4 class="h4" style="margin:.5em 0">Lançamentos</h4><p class="body">Percentuais mantidos, sem repasse da CBS nem inflação.</p></div>
+          <div data-anim style="--d:5"><div class="crule"></div><span class="n">04</span><h4 class="h4" style="margin:.5em 0">Ún1ca</h4><p class="body">Fee e percentual de lançamento nivelados com a Mood.</p></div>
+          <div data-anim style="--d:6"><div class="crule"></div><span class="n">05</span><h4 class="h4" style="margin:.5em 0">Inbound</h4><p class="body">Redução para equalizar ao resultado obtido.</p></div>
+          <div data-anim style="--d:7"><div class="crule"></div><span class="n">06</span><h4 class="h4" style="margin:.5em 0">Digital MDNE</h4><p class="body">Novo contrato, com escopo já executado, a partir de 2027.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-sec="6">
+    <div class="card dark" data-foot="resumo · impacto financeiro">
+      <div class="ct">
+        <p class="kick" data-anim style="--d:0">Resumo · impacto financeiro das decisões · valores mensais e por lançamento</p>
+        <h2 class="ttl" data-anim style="--d:1">Impacto geral</h2>
+        <div class="grow fitup" data-max="1.3" style="display:flex;flex-direction:column;justify-content:center;min-height:0;margin-top:min(1cqw,1.8cqh)">
+          <div data-anim style="--d:2">
+            <table class="tbl mini">
+              <tr><th>Contrato</th><th style="text-align:right">Hoje</th><th style="text-align:right">Após<br>negociação</th><th style="text-align:right">MDNE após<br>crédito CBS</th><th style="text-align:right">Impacto<br>para a MDNE</th></tr>
+              <tr class="grp"><td colspan="5">fees mensais</td></tr>
+              <tr><td class="k">MDNE · Institucional</td><td class="v m">77.968,80</td><td class="v">89.612,46</td><td class="v">80.203,15</td><td class="v">+2,9%</td></tr>
+              <tr><td class="k">MDNE · Inbound <span style="font-family:var(--sans);font-weight:400;text-transform:none;color:var(--c-mute);font-size:.8em">(redução)</span></td><td class="v m">31.500,00</td><td class="v">25.000,00</td><td class="v">22.375,00</td><td class="v">−29,0%</td></tr>
+              <tr><td class="k">MDNE · Trade</td><td class="v m">17.199,00</td><td class="v">19.767,45</td><td class="v">17.691,87</td><td class="v">+2,9%</td></tr>
+              <tr><td class="k">MDNE · Vendas</td><td class="v m">11.466,00</td><td class="v">13.178,28</td><td class="v">11.794,56</td><td class="v">+2,9%</td></tr>
+              <tr><td class="k">Moura Dubeux · Digital</td><td class="v m">45.864,00</td><td class="v">52.713,21</td><td class="v">47.178,32</td><td class="v">+2,9%</td></tr>
+              <tr><td class="k">Mood · Digital / Institucional</td><td class="v m">21.840,00</td><td class="v">25.101,52</td><td class="v">22.465,86</td><td class="v">+2,9%</td></tr>
+              <tr><td class="k">Ún1ca · Digital / Institucional <span style="font-family:var(--sans);font-weight:400;text-transform:none;color:var(--c-mute);font-size:.8em">(igual à Mood)</span></td><td class="v m">10.000,00</td><td class="v">25.101,52</td><td class="v">22.465,86</td><td class="v">+124,7%</td></tr>
+              <tr><td class="k">MDNE · Digital <span style="font-family:var(--sans);font-weight:400;text-transform:none;color:var(--c-mute);font-size:.8em">(novo contrato)</span></td><td class="v m">0,00</td><td class="v">11.493,37</td><td class="v">10.286,57</td><td class="v">novo</td></tr>
+              <tr class="tot"><td class="k">Total mensal</td><td class="v">215.837,80</td><td class="v">261.967,81</td><td class="v">234.461,19</td><td class="v">+8,6%</td></tr>
+              <tr class="grp"><td colspan="5" style="padding-top:min(1.6cqw,2.8cqh)">por lançamento</td></tr>
+              <tr><td class="k">Moura Dubeux · condomínio fechado</td><td class="v m">50.000,00</td><td class="v">57.466,86</td><td class="v">51.432,84</td><td class="v">+2,9%</td></tr>
+              <tr><td class="k">Moura Dubeux · incorporação · % do VGV</td><td class="v m">0,20%</td><td class="v">0,20%</td><td class="v">0,1790%</td><td class="v">−10,5%</td></tr>
+              <tr><td class="k">Mood · % do VGV</td><td class="v m">0,12%</td><td class="v">0,12%</td><td class="v">0,1074%</td><td class="v">−10,5%</td></tr>
+              <tr><td class="k">Ún1ca · % do VGV (igual à Mood)</td><td class="v m">0,08%</td><td class="v">0,12%</td><td class="v">0,1074%</td><td class="v">+34,3%</td></tr>
+            </table>
+          </div>
+        </div>
+        <p class="why" data-anim style="--d:3;margin-top:min(1cqw,1.8cqh)">Nos fees, a MDNE passa de <b>R$&nbsp;215.837,80</b> para <b>R$&nbsp;234.461,19 por mês</b> depois do crédito da CBS (+8,6%), já com o novo Digital MDNE e a Ún1ca igual à Mood.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-sec="6">
+    <div class="card light" data-foot="resumo · impacto proporcional">
+      <div class="ct">
+        <p class="kick" data-anim style="--d:0">Resumo · impacto sobre a remuneração total do Grupo MDNE</p>
+        <h2 class="ttl" data-anim style="--d:1">O ajuste no todo</h2>
+        <div class="cols c3 grow kpis" style="margin-top:min(2.4cqw,4.2cqh);align-content:center">
+          <div data-anim style="--d:2"><div class="crule"></div><span class="sp">peso dos fees ajustados</span><span class="big" style="font-size:min(6cqw,10.5cqh)">31,5%</span><p class="body" style="font-size:min(1.5cqw,2.7cqh)">da remuneração total da Nômade no Grupo MDNE</p></div>
+          <div class="divx" data-anim style="--d:3"><div class="crule"></div><span class="sp">impacto nos fees</span><span class="big" style="font-size:min(6cqw,10.5cqh)">+8,6%</span><p class="body" style="font-size:min(1.5cqw,2.7cqh)">para a MDNE, após o crédito da CBS</p></div>
+          <div class="divx" data-anim style="--d:4"><div class="crule"></div><span class="sp">impacto sobre 100%</span><span class="big" style="font-size:min(6cqw,10.5cqh)">+2,72%</span><p class="body" style="font-size:min(1.5cqw,2.7cqh)">sobre toda a remuneração do grupo</p></div>
+        </div>
+        <p class="close" data-anim style="--d:5">Como os fees ajustados são 31,5% do total, os <b>+8,6%</b> nos fees equivalem a <b>+2,72%</b> sobre 100% da remuneração do Grupo MDNE (8,6% × 31,5%).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-sec="7">
+    <div class="card dark" data-foot="07 · salvador">
+      <div class="ct" style="justify-content:flex-end;padding-bottom:min(2cqw,3.5cqh)">
+        <span class="n" data-anim style="--d:1;font-size:min(9cqw,16cqh)">07</span>
+        <h2 class="ttl xl" data-anim style="--d:2">Salvador.</h2>
+        <div class="rule" data-anim="line" style="--d:3;margin:min(1.6cqw,2.8cqh) 0"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-sec="7">
+    <div class="card light" data-foot="salvador · volume">
+      <div class="ct">
+        <p class="kick" data-anim style="--d:0">Salvador · peças produzidas · jan a nov/2026</p>
+        <h2 class="ttl" data-anim style="--d:1">Setembro e outubro: 3 a 4 vezes o volume do ano.</h2>
+        <div class="grow" style="display:grid;grid-template-columns:28% 1fr;gap:min(3cqw,5.3cqh);min-height:0;margin-top:min(1.6cqw,2.8cqh)">
+          <div class="kpis" data-anim style="--d:2;display:flex;flex-direction:column;justify-content:center">
+            <div class="crule"></div><span class="sp">peças em outubro</span><span class="big">1.755</span>
+            <div class="crule" style="margin-top:min(1cqw,1.8cqh)"></div><span class="sp">peças em setembro</span><span class="big">1.358</span>
+            <div class="crule" style="margin-top:min(1cqw,1.8cqh)"></div><span class="sp">média mensal jan–ago</span><span class="big">455</span>
+            <p class="body" style="margin-top:min(.8cqw,1.4cqh)">Outubro foi <b>3,9x</b> e setembro <b>3,0x</b> a média de peças de jan a ago. As tarefas mais que dobraram: 227 e 240, contra média de 96.</p>
+          </div>
+          <div data-anim style="--d:3;display:flex;flex-direction:column;min-height:0">
+            <div class="vbars"><div class="vb"><span class="vbv">656</span><i style="height:37.4%;background:#9B9585"></i><b>JAN</b><small>161</small></div><div class="vb"><span class="vbv">178</span><i style="height:10.1%;background:#9B9585"></i><b>FEV</b><small>56</small></div><div class="vb"><span class="vbv">485</span><i style="height:27.6%;background:#9B9585"></i><b>MAR</b><small>103</small></div><div class="vb"><span class="vbv">406</span><i style="height:23.1%;background:#9B9585"></i><b>ABR</b><small>81</small></div><div class="vb"><span class="vbv">623</span><i style="height:35.5%;background:#9B9585"></i><b>MAI</b><small>101</small></div><div class="vb"><span class="vbv">317</span><i style="height:18.1%;background:#9B9585"></i><b>JUN</b><small>78</small></div><div class="vb"><span class="vbv">428</span><i style="height:24.4%;background:#9B9585"></i><b>JUL</b><small>85</small></div><div class="vb"><span class="vbv">548</span><i style="height:31.2%;background:#9B9585"></i><b>AGO</b><small>104</small></div><div class="vb"><span class="vbv">1.358</span><i style="height:77.4%;background:#C65F32"></i><b>SET</b><small>227</small></div><div class="vb"><span class="vbv">1.755</span><i style="height:100.0%;background:#C65F32"></i><b>OUT</b><small>240</small></div><div class="vb"><span class="vbv">416</span><i style="height:23.7%;background:#9B9585"></i><b>NOV</b><small>53</small></div></div>
+            <p class="lg" style="margin-top:min(.8cqw,1.4cqh)"><i style="background:#C65F32"></i>Peças por mês (barras) · tarefas por mês (abaixo do mês) · nov até 12/11</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-sec="7">
+    <div class="card dark" data-foot="salvador · idas e vindas">
+      <div class="ct">
+        <p class="kick" data-anim style="--d:0">Salvador · idas e vindas por job · 13/09 a 12/11</p>
+        <h2 class="ttl" data-anim style="--d:1">Demandas com 14 ou mais idas e vindas.</h2>
+        <div class="grow hbars" data-anim style="--d:2;min-height:0;margin-top:min(1.4cqw,2.5cqh)"><div class="hb"><span class="hbn">Plano de mídia Ún1ca Cardeal</span><span class="hbt"><i style="width:78.0%;background:#C65F32"></i><em><b>64</b> · 19,5 voltas</em></span></div><div class="hb"><span class="hbn">Book Ún1ca Cardeal (Católica)</span><span class="hbt"><i style="width:73.1%;background:#C65F32"></i><em><b>60</b> · 20,5 voltas</em></span></div><div class="hb"><span class="hbn">Comunicação Stand Ún1ca Cardeal</span><span class="hbt"><i style="width:71.9%;background:#C65F32"></i><em><b>59</b> · 17 voltas</em></span></div><div class="hb"><span class="hbn">Evento dos corretores BA 04/11</span><span class="hbt"><i style="width:59.7%;background:#C65F32"></i><em><b>49</b> · 16,5 voltas</em></span></div><div class="hb"><span class="hbn">Comunicação Stand Mood Sol Bahia</span><span class="hbt"><i style="width:56.1%;background:#C65F32"></i><em><b>46</b> · 17 voltas</em></span></div><div class="hb"><span class="hbn">Peças Ún1ca para imobiliária IMOB</span><span class="hbt"><i style="width:52.4%;background:#C65F32"></i><em><b>43</b> · 18 voltas</em></span></div><div class="hb"><span class="hbn">Plano de mídia Mood Sol Bahia</span><span class="hbt"><i style="width:51.2%;background:#6E6A61"></i><em><b>42</b> · 12,5 voltas</em></span></div><div class="hb"><span class="hbn">Cavalete Estacionamento · Mood Sol</span><span class="hbt"><i style="width:47.5%;background:#C65F32"></i><em><b>39</b> · 14,5 voltas</em></span></div><div class="hb"><span class="hbn">Peças digitais Mood Sol Bahia</span><span class="hbt"><i style="width:45.1%;background:#6E6A61"></i><em><b>37</b> · 12 voltas</em></span></div><div class="hb"><span class="hbn">Moleskine Ún1ca</span><span class="hbt"><i style="width:43.9%;background:#C65F32"></i><em><b>36</b> · 14 voltas</em></span></div><div class="hb"><span class="hbn">Book físico Mood Sol Bahia</span><span class="hbt"><i style="width:43.9%;background:#6E6A61"></i><em><b>36</b> · 11,5 voltas</em></span></div><div class="hb"><span class="hbn">Tapume Ún1ca Horto (Vasco)</span><span class="hbt"><i style="width:42.7%;background:#6E6A61"></i><em><b>35</b> · 10,5 voltas</em></span></div><div class="hb"><span class="hbn">Cards comerciais Ún1ca Cardeal</span><span class="hbt"><i style="width:42.7%;background:#6E6A61"></i><em><b>35</b> · 13,5 voltas</em></span></div><div class="hb"><span class="hbn">Panfleto Ún1ca Cardeal</span><span class="hbt"><i style="width:41.4%;background:#6E6A61"></i><em><b>34</b> · 13,5 voltas</em></span></div><div class="hb"><span class="hbn">Mood Sol Bahia · Panfleto lançamento</span><span class="hbt"><i style="width:40.2%;background:#6E6A61"></i><em><b>33</b> · 10 voltas</em></span></div></div>
+        <div data-anim style="--d:3;display:flex;justify-content:space-between;align-items:center;gap:min(2cqw,3.5cqh);margin-top:min(1cqw,1.8cqh)">
+          <p class="lg"><i style="background:#C65F32"></i>14 ou mais idas e vindas · e-mails por conversa no período (15 maiores)</p>
+          <span class="panel" style="background:var(--c-ink);color:#000;font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:min(1.7cqw,3cqh);padding:min(.6cqw,1cqh) min(1.4cqw,2.5cqh)"><span style="color:#C65F32">40%</span> de refação média dos materiais</span>
         </div>
       </div>
     </div>
@@ -1227,9 +1306,9 @@
     {t:"Reforma tributária",n:"02"},
     {t:"Inflação 2027",n:"03"},
     {t:"Lançamentos",n:"04"},
-    {t:"Performance",n:"05"},
-    {t:"Negociações",n:"06"},
-    {t:"Resumo",n:"07"},
+    {t:"Negociações",n:"05"},
+    {t:"Resumo",n:"06"},
+    {t:"Salvador",n:"07"},
     {t:"Fechamento",n:""}
   ];
   var HD='<div class="hd"><span>Confidential and Proprietary<br>information NOMADE.NU/™</span><span>NOMADE.NU/™<br>Recife — Brazil</span><span>© 2026 NOMADE.NU/™<br>All Rights Reserved</span><span>Confidential and Proprietary<br>information NOMADE.NU/™</span></div>';
